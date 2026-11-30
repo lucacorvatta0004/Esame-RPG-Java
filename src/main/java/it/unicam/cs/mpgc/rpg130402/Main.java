@@ -18,6 +18,7 @@ import it.unicam.cs.mpgc.rpg130402.persistence.CatalogoJson;
 import it.unicam.cs.mpgc.rpg130402.persistence.RepositoryPartita;
 import it.unicam.cs.mpgc.rpg130402.persistence.RepositoryPartitaJson;
 import it.unicam.cs.mpgc.rpg130402.persistence.SalvataggioException;
+import it.unicam.cs.mpgc.rpg130402.ui.MessaggiDiFineCarriera;
 import it.unicam.cs.mpgc.rpg130402.ui.OsservatoreServizioDaConsole;
 import it.unicam.cs.mpgc.rpg130402.ui.SceltaAttrezziDaConsole;
 import it.unicam.cs.mpgc.rpg130402.ui.SceltaAzioneDaConsole;
@@ -179,19 +180,13 @@ public class Main {
 
     /**
      * Svela l'ispettore Michelin, se era a un tavolo di questo servizio, e dice come è finita la carriera.
-     * Le regole stanno nel model (vedi {@link EsitoServizio#statoCarriera()}): qui ci sono solo i testi.
+     * Le regole stanno nel model (vedi {@link EsitoServizio#statoCarriera()}), i testi in {@link MessaggiDiFineCarriera}.
      */
     private static void mostraFineCarriera(EsitoServizio esito, Chef giocatore) {
-        esito.tavoloDellIspettore().ifPresent(tavolo -> System.out.println("\n*** Al Tavolo " + tavolo.getNumero()
-                + " c'era l'ispettore della guida Michelin in incognito! ***"));
-        switch (esito.statoCarriera()) {
-            case RISTORANTE_STELLATO -> System.out.println("VITTORIA! Tutti i suoi piatti sono riusciti e sono arrivati in tempo:\n"
-                    + "il ristorante di " + giocatore.getNome() + " è STELLATO E AUTONOMO. La tua carriera è completa!");
-            case BOCCIATO_DALL_ISPETTORE -> System.out.println("GAME OVER! Con l'ispettore c'è un solo tentativo: niente stella, "
-                    + "la carriera finisce qui (" + Testo.conNumero(giocatore.getReputazione(), "vita rimasta", "vite rimaste") + ").");
-            case LICENZIATO -> System.out.println("\nGAME OVER! Hai perso tutta la reputazione, sei stato licenziato.");
-            case IN_CORSO -> throw new IllegalStateException("La carriera non è finita");
-        }
+        System.out.println();
+        esito.tavoloDellIspettore().ifPresent(tavolo ->
+                System.out.println("*** " + MessaggiDiFineCarriera.ispettore(tavolo) + "! ***"));
+        System.out.println(MessaggiDiFineCarriera.risultato(esito.statoCarriera(), giocatore));
     }
 
     private static boolean vuoleUnAltroServizio(Scanner tastiera, Chef giocatore) {
@@ -212,9 +207,9 @@ public class Main {
     private static void chiudiCarriera(RepositoryPartita repository) {
         try {
             repository.elimina();
-            System.out.println("Il salvataggio è chiuso: la prossima volta inizierà una nuova carriera.");
+            System.out.println(MessaggiDiFineCarriera.salvataggioChiuso());
         } catch (SalvataggioException e) {
-            System.out.println("ERRORE: impossibile cancellare il salvataggio (" + e.getMessage() + ").");
+            System.out.println(MessaggiDiFineCarriera.erroreCancellazione(e.getMessage()));
         }
     }
 

@@ -87,8 +87,29 @@ public class GiocoGui extends Application {
         FXMLLoader caricatore = carica("servizio.fxml");
         ServizioController controller = caricatore.getController();
         controller.inizializza(chef, partita);
-        controller.setFineServizio(esito -> controller.mostraContinua(preparaFineServizio(esito)));
+        controller.setFineServizio(esito -> controller.mostraContinua(preparaSchermataDopo(esito)));
         mostra(caricatore);
+    }
+
+    /** Dopo il servizio: la fine della carriera se è finita (game over o vittoria), altrimenti la fine del servizio. */
+    private Runnable preparaSchermataDopo(EsitoServizio esito) {
+        if (esito.statoCarriera().isFinita()) {
+            return preparaFineCarriera(esito);
+        }
+        return preparaFineServizio(esito);
+    }
+
+    /**
+     * La carriera è appena finita: come in console il salvataggio si cancella subito, così la prossima volta
+     * inizia una nuova carriera. La schermata di fine carriera si prepara adesso e si apre con "Continua":
+     * restituisce l'azione che la mostra.
+     */
+    private Runnable preparaFineCarriera(EsitoServizio esito) {
+        FXMLLoader caricatore = carica("fine-carriera.fxml");
+        FineCarrieraController controller = caricatore.getController();
+        controller.inizializza(esito, chef);
+        controller.chiudiCarriera(repository);
+        return () -> mostra(caricatore);
     }
 
     /**

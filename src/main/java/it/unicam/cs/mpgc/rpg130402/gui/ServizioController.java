@@ -65,8 +65,8 @@ public class ServizioController {
     }
 
     /**
-     * Cosa fare appena il servizio finisce, se la carriera continua: per esempio salvare e preparare la schermata
-     * di fine servizio, da aprire con il pulsante "Continua" (vedi {@link #mostraContinua}).
+     * Cosa fare appena il servizio finisce: per esempio salvare (o cancellare il salvataggio, se la carriera è finita)
+     * e preparare la schermata dopo, da aprire con il pulsante "Continua" (vedi {@link #mostraContinua}).
      * Questa schermata non sa quale schermata viene dopo.
      */
     public void setFineServizio(Consumer<EsitoServizio> fineServizio) {
@@ -74,15 +74,12 @@ public class ServizioController {
     }
 
     /**
-     * L'ultima cosa che fa il thread del servizio: la riga "Servizio finito" in cronaca. Se la carriera continua,
-     * passa l'esito al thread JavaFX con Platform.runLater: da lì in poi il model lo usa solo lui, perché il servizio
-     * è finito. Se la carriera è finita restano i pulsanti spenti (la schermata di fine carriera arriva dopo).
+     * L'ultima cosa che fa il thread del servizio: la riga "Servizio finito" in cronaca, poi passa l'esito al thread
+     * JavaFX con Platform.runLater. Da lì in poi il model lo usa solo il thread JavaFX, perché il servizio è finito.
      */
     private void servizioFinito(EsitoServizio esito, OsservatoreServizioDaGui osservatore) {
         osservatore.servizioFinito(esito);
-        if (!esito.statoCarriera().isFinita()) {
-            Platform.runLater(() -> fineServizio.accept(esito));
-        }
+        Platform.runLater(() -> fineServizio.accept(esito));
     }
 
     /** Al posto dei pulsanti delle mosse un solo pulsante "Continua", che esegue l'azione ricevuta (per esempio la schermata dopo). */

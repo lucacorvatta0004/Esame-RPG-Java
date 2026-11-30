@@ -40,8 +40,9 @@ test {
     useJUnitPlatform()
 }
 
+// il gioco parte con la finestra JavaFX; la versione da console si avvia con il triangolo verde accanto a Main
 application {
-    mainClass = 'it.unicam.cs.mpgc.rpg130402.Main'
+    mainClass = 'it.unicam.cs.mpgc.rpg130402.MainGui'
 }
 
 // vale per ogni avvio del gioco: ./gradlew run e anche il task che IntelliJ crea col triangolo verde.
