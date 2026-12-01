@@ -30,10 +30,10 @@ record ChefSalvato(String nome, int livello, int esperienza, String gradoMassimo
 
     /**
      * Ricrea lo chef passando dal costruttore e dalla validazione del model; gli attrezzi si cercano per nome nel catalogo.
-     * Un salvataggio di prima della sessione 6a si carica lo stesso: senza esperienza Gson la lascia a 0
-     * (inizio del livello), senza grado più alto si usa il grado del livello salvato,
+     * Un salvataggio scritto da una versione precedente del gioco si carica lo stesso: senza esperienza Gson
+     * la lascia a 0 (inizio del livello), senza grado più alto si usa il grado del livello salvato,
      * e la velocità e la maestria scritte nel file si ignorano.
-     * Un salvataggio di prima della sessione 6c, senza attrezzi, ricrea lo chef senza attrezzi:
+     * Un salvataggio di una versione precedente senza attrezzi ricrea lo chef senza attrezzi:
      * come uno chef nuovo, li riceve prima del servizio.
      *
      * @throws IllegalArgumentException se un valore non è valido, anche quando nel file manca un campo

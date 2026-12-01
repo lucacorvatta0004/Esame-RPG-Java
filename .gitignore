@@ -2,13 +2,12 @@
 build/
 .gradle/
 
-# IntelliJ IDEA
+# IntelliJ IDEA: la cartella del progetto IDE è personale, il progetto si apre da build.gradle
 out/
-.idea/workspace.xml
-.idea/shelf/
-.idea/usage.statistics.xml
-.idea/dictionaries/
-.idea/tasks.xml
+.idea/
+
+# Impostazioni locali di Claude Code
+.claude/
 
 # Salvataggi del giocatore (dati dinamici, non sorgenti)
 salvataggio.json

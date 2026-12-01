@@ -3,7 +3,7 @@ package it.unicam.cs.mpgc.rpg130402.model;
 import java.util.List;
 import java.util.Objects;
 
-// controlli comuni sui parametri del model, scritti in un solo punto
+/** I controlli comuni sui parametri del model, scritti in un solo punto: se un controllo fallisce, IllegalArgumentException. */
 final class Validazione {
 
     private Validazione() {
@@ -28,7 +28,7 @@ final class Validazione {
         }
     }
 
-    // una lista che può essere vuota, ma non null e senza elementi null
+    /** Una lista che può essere vuota, ma non null e senza elementi null. */
     static void verificaSenzaElementiNull(List<?> lista, String descrizione) {
         verificaNonNullo(lista, descrizione);
         if (lista.stream().anyMatch(Objects::isNull)) {

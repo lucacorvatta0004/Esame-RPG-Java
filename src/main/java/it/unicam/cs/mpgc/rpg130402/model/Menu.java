@@ -14,7 +14,7 @@ public class Menu {
     private static final int PIATTI_PER_TAVOLO = 3;
     private static final int CENTO_PER_CENTO = 100;
 
-    private final List<Piatto> listaPiatti;
+    private final List<Piatto> piatti;
     private final int stelleDeiPiattiPiuDifficili;
     private final Random generatore;
 
@@ -32,8 +32,8 @@ public class Menu {
     public Menu(List<Piatto> piatti, Random generatore) {
         Validazione.verificaListaNonVuota(piatti, "La lista dei piatti del menu");
         Validazione.verificaNonNullo(generatore, "Il generatore casuale");
-        this.listaPiatti = List.copyOf(piatti);
-        this.stelleDeiPiattiPiuDifficili = listaPiatti.stream()
+        this.piatti = List.copyOf(piatti);
+        this.stelleDeiPiattiPiuDifficili = this.piatti.stream()
                 .mapToInt(Piatto::getDifficoltaStelle)
                 .max()
                 .orElseThrow();
@@ -91,7 +91,7 @@ public class Menu {
     }
 
     private List<Piatto> piattiTra(int stelleMinime, int stelleMassime) {
-        List<Piatto> piattiAdatti = this.listaPiatti.stream()
+        List<Piatto> piattiAdatti = this.piatti.stream()
                 .filter(piatto -> piatto.getDifficoltaStelle() >= stelleMinime)
                 .filter(piatto -> piatto.getDifficoltaStelle() <= stelleMassime)
                 .toList();
@@ -103,7 +103,7 @@ public class Menu {
     }
 
     private Piatto estraiPiattoCasuale(List<Piatto> piatti) {
-        int indiceRandom = this.generatore.nextInt(piatti.size());
-        return piatti.get(indiceRandom);
+        int indiceCasuale = this.generatore.nextInt(piatti.size());
+        return piatti.get(indiceCasuale);
     }
 }

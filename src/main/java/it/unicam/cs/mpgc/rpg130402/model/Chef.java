@@ -1,5 +1,9 @@
 package it.unicam.cs.mpgc.rpg130402.model;
 
+/**
+ * Lo chef del giocatore: il nome, la carriera (livello, esperienza, grado), la reputazione in vite
+ * e gli attrezzi che usa. Cucina i piatti e ne subisce le conseguenze: esperienza guadagnata o persa e vite perse.
+ */
 public class Chef {
     // le vite con cui si inizia e a cui si torna quando si raggiunge un grado nuovo
     private static final int REPUTAZIONE_MASSIMA = 3;

@@ -21,7 +21,8 @@ import java.util.Optional;
 public class RepositoryPartitaJson implements RepositoryPartita {
     private final Path percorsoFile;
     private final Catalogo catalogo;
-    // indentato per leggerlo a occhio; senza l'escape HTML un apostrofo resta un apostrofo (D'Angelo, non D'Angelo)
+    // indentato per leggerlo a occhio; senza disableHtmlEscaping Gson sostituirebbe l'apostrofo con un codice
+    // (lo fa per le pagine HTML), e un nome come D'Angelo nel file non si leggerebbe più
     private final Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     /**

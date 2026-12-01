@@ -1,6 +1,11 @@
 package it.unicam.cs.mpgc.rpg130402.model;
 
+/**
+ * Un piatto del menu: il nome e la difficoltà in stelle, da 1 a 5.
+ * Dalle stelle si ricavano la maestria che serve per non bruciarlo e il tempo per prepararlo.
+ */
 public class Piatto {
+    private static final int MAESTRIA_PER_STELLA = 10;
     private static final int LAVORO_PER_STELLA = 100;
 
     private final String nomePiatto;
@@ -16,9 +21,9 @@ public class Piatto {
     public String getNomePiatto() { return nomePiatto; }
     public int getDifficoltaStelle() { return difficoltaStelle; }
 
-    /** Maestria minima che lo chef deve avere per non bruciare il piatto: 10 punti per stella. */
+    /** Maestria minima che lo chef deve avere per non bruciare il piatto: {@value #MAESTRIA_PER_STELLA} punti per stella. */
     public int getMaestriaRichiesta() {
-        return difficoltaStelle * 10;
+        return difficoltaStelle * MAESTRIA_PER_STELLA;
     }
 
     /**

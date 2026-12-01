@@ -76,7 +76,7 @@ public class PrimaDelServizioController {
         grado.setText(chef.getGrado().getNome());
         livello.setText(String.valueOf(carriera.livello()));
         esperienza.setText(carriera.esperienza() + " / " + carriera.esperienzaPerSalire());
-        vite.setText("♥".repeat(chef.getReputazione()));
+        vite.setText(OsservatoreServizioDaGui.testoVite(chef.getReputazione()));
     }
 
     /** Una riga per tipo: con un solo attrezzo il suo nome, con più attrezzi una tendina. */
@@ -113,7 +113,7 @@ public class PrimaDelServizioController {
                 .filter(chef.getEquipaggiamento()::contiene)
                 .findFirst()
                 .orElse(attrezziDelTipo.getFirst()));
-        tendina.valueProperty().addListener((valore, prima, dopo) -> aggiornaStatistiche());
+        tendina.valueProperty().addListener((_, _, _) -> aggiornaStatistiche());
         return tendina;
     }
 
