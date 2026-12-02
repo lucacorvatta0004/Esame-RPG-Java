@@ -69,7 +69,7 @@ public class CatalogoJson implements Catalogo {
         for (int i = 0; i < voci.length; i++) {
             String voce = "nel file " + risorsa + " la voce " + (i + 1);
             if (voci[i] == null) {
-                // Gson legge una virgola finale, come in [ {...}, ], come un elemento null
+                // con una virgola finale Gson aggiunge un elemento null
                 throw new CatalogoException(voce + " è vuota: forse c'è una virgola di troppo");
             }
             try {

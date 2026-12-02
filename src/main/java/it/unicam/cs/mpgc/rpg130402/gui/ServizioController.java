@@ -65,8 +65,8 @@ public class ServizioController {
     }
 
     /**
-     * Cosa fare appena il servizio finisce: per esempio salvare (o cancellare il salvataggio, se la carriera è finita)
-     * e preparare la schermata dopo, da aprire con il pulsante "Continua" (vedi {@link #mostraContinua}).
+     * Cosa fare appena il servizio finisce: per esempio salvare e preparare la schermata dopo,
+     * da aprire con "Continua" (vedi {@link #mostraContinua}).
      * Questa schermata non sa quale schermata viene dopo.
      */
     public void setFineServizio(Consumer<EsitoServizio> fineServizio) {

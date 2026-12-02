@@ -26,8 +26,8 @@ class MenuTest {
     private List<Piatto> piatti;
 
     /**
-     * Un generatore truccato che restituisce sempre 0: ogni percentuale sopra 0 "succede"
-     * (0 è minore di 10 e di 25), l'ispettore si siede al tavolo 1 e si prende il primo piatto adatto.
+     * Un generatore truccato che restituisce sempre 0: ogni percentuale sopra 0 succede,
+     * l'ispettore si siede al tavolo 1 e prende il primo piatto adatto.
      */
     private static final class RandomSempreZero extends Random {
         @Override

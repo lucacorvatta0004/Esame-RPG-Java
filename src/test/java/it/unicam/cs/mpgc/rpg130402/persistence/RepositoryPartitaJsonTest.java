@@ -23,8 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Il salvataggio in JSON. Ogni test lavora in una cartella temporanea nuova (@TempDir), creata da JUnit
- * prima del test e cancellata dopo: così non si tocca il vero salvataggio.json e i test non si disturbano.
+ * Il salvataggio in JSON. Ogni test usa una cartella temporanea (@TempDir),
+ * così il vero salvataggio.json non si tocca.
  */
 @DisplayName("RepositoryPartitaJson: salvare e ricaricare la partita")
 class RepositoryPartitaJsonTest {

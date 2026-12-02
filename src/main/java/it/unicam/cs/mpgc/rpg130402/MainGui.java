@@ -5,9 +5,9 @@ import javafx.application.Application;
 
 /**
  * Avvia il gioco con la finestra JavaFX (la console resta in {@link Main}).
- * Il main sta in una classe che non estende Application: se JavaFX è sul classpath, come nel nostro progetto
- * senza module-info, Java si rifiuta di avviare una classe Application direttamente
- * ("JavaFX runtime components are missing").
+ * Il main sta in una classe che non estende Application:
+ * senza module-info, con JavaFX sul classpath,
+ * una classe Application non si può avviare direttamente.
  */
 public class MainGui {
 

@@ -7,16 +7,13 @@ import java.util.function.Supplier;
 
 /**
  * I gradi della carriera dello chef, dal più basso al più alto.
- * Ogni grado si raggiunge a un livello minimo, sblocca le sue azioni e tiene quelle dei gradi precedenti.
- * Ogni grado ha anche un massimo di stelle per i piatti che riceve: al Commis arrivano solo piatti
- * che si riescono con la Cottura normale (2 stelle = 20 maestria, un Commis col Coltello in Ceramica ne ha 25:
- * è l'attrezzo che il Commis sblocca in attrezzi.json, quindi lo ha ogni chef nuovo).
- * Ogni grado dice quanti tavoli arrivano in un servizio: più si sale, più tavoli.
- * Infine ogni grado dice quanto è difficile un servizio (vedi {@link Menu#generaComandeDelServizio(Grado)}):
- * la percentuale di piatti sfida, cioè di una stella sopra il massimo (mai al Commis, che così non brucia
- * piatti con la Cottura normale; mai allo Chef, perché piatti oltre le 5 stelle non esistono), e la percentuale
- * di servizi in cui arriva l'ispettore Michelin in incognito (solo allo Chef: è la sua sfida).
- * Anche gli attrezzi li sblocca il grado (vedi {@link Attrezzo#isSbloccatoDa(Grado)}), con la stessa regola delle azioni.
+ * Ogni grado si raggiunge a un livello minimo, sblocca le sue azioni e i suoi attrezzi
+ * (vedi {@link Attrezzo#isSbloccatoDa(Grado)}) e tiene quelli dei gradi precedenti.
+ * Per ogni grado: stelle massime dei piatti, tavoli per servizio, percentuale di piatti sfida
+ * (una stella sopra il massimo) e percentuale di servizi con l'ispettore Michelin
+ * (vedi {@link Menu#generaComandeDelServizio(Grado)}).
+ * Al Commis arrivano solo piatti che si riescono con la Cottura normale e il Coltello in Ceramica.
+ * Niente piatti sfida al Commis né allo Chef; l'ispettore arriva solo allo Chef.
  */
 public enum Grado {
     //            nome, livello minimo, stelle massime, tavoli, % piatti sfida, % ispettore, azioni sbloccate

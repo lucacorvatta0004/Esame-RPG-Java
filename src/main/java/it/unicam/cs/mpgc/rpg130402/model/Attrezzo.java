@@ -4,8 +4,8 @@ import java.util.Objects;
 
 /**
  * Un attrezzo da cucina: il suo tipo, il grado che lo sblocca e i bonus che aggiunge alle statistiche dello chef.
- * Il nome identifica l'attrezzo (è la chiave nel catalogo e nel salvataggio): due attrezzi con lo stesso nome
- * sono lo stesso attrezzo, anche se in memoria sono due oggetti diversi (vedi {@link #equals(Object)}).
+ * Il nome identifica l'attrezzo, nel catalogo e nel salvataggio:
+ * {@link #equals(Object)} confronta solo il nome.
  */
 public final class Attrezzo {
     private final String nome;

@@ -2,7 +2,7 @@ package it.unicam.cs.mpgc.rpg130402.ui;
 
 /**
  * Piccole regole sui testi mostrati al giocatore, scritte in un solo punto.
- * Sta nella ui perché riguarda come si scrivono le cose sullo schermo, non le regole del gioco.
+ * Riguarda solo come si scrivono i testi, non le regole del gioco.
  */
 public final class Testo {
 

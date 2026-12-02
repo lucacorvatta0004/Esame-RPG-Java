@@ -13,7 +13,7 @@ public final class Equipaggiamento {
     /** Nessun attrezzo: per esempio lo chef nuovo, prima del suo primo servizio. */
     public static final Equipaggiamento VUOTO = new Equipaggiamento(List.of());
 
-    // la chiave è il tipo e una mappa non ha mai due volte la stessa chiave: così c'è un solo attrezzo per tipo
+    // chiave = tipo: un solo attrezzo per tipo
     private final Map<TipoAttrezzo, Attrezzo> attrezziPerTipo = new EnumMap<>(TipoAttrezzo.class);
 
     /** @throws IllegalArgumentException se la lista è null, contiene null o ha due attrezzi dello stesso tipo */

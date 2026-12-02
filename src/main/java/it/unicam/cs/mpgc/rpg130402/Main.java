@@ -45,7 +45,7 @@ public class Main {
         } catch (CatalogoException e) {
             System.err.println("ERRORE: il gioco non può partire, i suoi dati sono rovinati (" + e.getMessage() + ").");
             System.exit(1);
-            return; // il compilatore non sa che System.exit non torna: senza return, sotto, catalogo risulterebbe non assegnato
+            return; // System.exit non torna, ma il compilatore non lo sa
         }
 
         giocaPartita(catalogo);
